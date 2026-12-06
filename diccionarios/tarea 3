@@ -1,0 +1,49 @@
+registro_mpu = { "0x3B": { "register_name": "ACCEL_XOUT_H", 
+"bit_mask": 0xFF, "sampling_rate": 1000 }, "0x3C": { 
+"register_name": "ACCEL_XOUT_L", "bit_mask": 0xFF, 
+"sampling_rate": 1000 }, "0x3D": { "register_name": 
+"ACCEL_YOUT_H", "bit_mask": 0xFF, "sampling_rate": 1000 }, 
+"0x3E": { "register_name": "ACCEL_YOUT_L", "bit_mask": 0xFF, 
+"sampling_rate": 1000 }, "0x6B": { "register_name": 
+"PWR_MGMT_1", "bit_mask": 0x40, "sampling_rate": 100 } } 
+Número máximo de búsquedas permitidas 
+MAX_BUSQUEDAS = 5 
+contador = 0 
+print("======================================") print(" 
+CONSULTA DE REGISTROS MPU") 
+print("======================================") print("Puede 
+ingresar la dirección hexadecimal") print("o el nombre del 
+registro.") print("Escriba 'salir' para terminar.") print() 
+while contador < MAX_BUSQUEDAS: 
+7 
+consulta = input( 
+"Ingrese dirección o nombre del registro: " 
+).strip() 
+if consulta.lower() == "salir": 
+print("Programa finalizado.") 
+break 
+# Buscar primero por dirección hexadecimal 
+registro = registro_mpu.get(consulta.upper()) 
+# Si no encuentra la dirección, buscar por nombre 
+if registro is None: 
+for datos in registro_mpu.values(): 
+if datos["register_name"].lower() == 
+consulta.lower(): 
+registro = datos 
+break 
+8 
+# Mostrar información si se encontró 
+if registro is not None: 
+print("\n--- Especificaciones del registro ---") 
+print(f"Nombre:        {registro['register_name']}") 
+print(f"Máscara:       
+{hex(registro['bit_mask'])}") 
+print(f"Frecuencia:    {registro['sampling_rate']} Hz") 
+else: 
+print("\nRegistro no encontrado.") 
+contador += 1 
+print(f"Búsqueda {contador} de {MAX_BUSQUEDAS}") 
+print() 
+if contador >= MAX_BUSQUEDAS: print("Se alcanzó el número 
+máximo de búsquedas.") print("Programa finalizado para evitar un 
+ciclo indefinido.")
